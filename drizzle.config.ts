@@ -1,0 +1,15 @@
+import { defineConfig } from "drizzle-kit";
+import { loadEnv } from "./scripts/env";
+
+loadEnv();
+
+export default defineConfig({
+  schema: "./src/db/schema.ts",
+  out: "./drizzle",
+  dialect: "postgresql",
+  dbCredentials: { url: process.env.DATABASE_URL ?? "" },
+  schemaFilter: ["jvc"],
+  migrations: { schema: "jvc" },
+  strict: true,
+  verbose: true,
+});
